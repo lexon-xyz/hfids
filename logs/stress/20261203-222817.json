@@ -1,0 +1,55 @@
+{
+ "id": "20261203-222817",
+ "startedAt": "2026-12-04T06:28:17.666Z",
+ "file": "bigFlows.pcap",
+ "MB": 355.417784,
+ "packets": 791615,
+ "captureSec": 299.99982714653015,
+ "speeds": [
+  "max"
+ ],
+ "reps": 3,
+ "cpu": "AMD EPYC 7C13 64-Core Processor",
+ "cores": 8,
+ "workers": 6,
+ "kernel": "avx2",
+ "avx512vbmi": false,
+ "rules": 55190,
+ "engine": {
+  "ours": "chunk-parallel (L=16)",
+  "old": "Hyperflex"
+ },
+ "auto": true,
+ "status": "stopped",
+ "endedAt": "2026-12-04T06:28:39.755Z",
+ "error": null,
+ "results": [],
+ "summary": {
+  "rows": [
+   {
+    "speed": "max",
+    "offeredMBps": null,
+    "ours": null,
+    "old": null,
+    "identical": null
+   }
+  ],
+  "head": {
+   "ours": {
+    "maxSustainedSpeed": null,
+    "maxSustainedMBps": null,
+    "capacityMBps": null,
+    "engineS": null
+   },
+   "old": {
+    "maxSustainedSpeed": null,
+    "maxSustainedMBps": null,
+    "capacityMBps": null,
+    "engineS": null
+   }
+  },
+  "allIdentical": true,
+  "engineSpeedup": null,
+  "capacitySpeedup": null
+ }
+}

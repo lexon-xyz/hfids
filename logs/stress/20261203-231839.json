@@ -1,0 +1,1187 @@
+{
+ "id": "20261203-231839",
+ "startedAt": "2026-12-04T07:18:39.748Z",
+ "file": "largeFiles.pcap",
+ "MB": 64.049656,
+ "packets": 62423,
+ "captureSec": 2.7076168060302734,
+ "speeds": [
+  0.19,
+  0.26,
+  0.31,
+  0.36,
+  0.4,
+  "max"
+ ],
+ "reps": 3,
+ "cpu": "AMD EPYC 7C13 64-Core Processor",
+ "cores": 8,
+ "workers": 7,
+ "kernel": "avx2",
+ "avx512vbmi": false,
+ "rules": 55190,
+ "engine": {
+  "ours": "chunk-parallel (L=64, 15 states)",
+  "old": "Hyperflex (63 states)"
+ },
+ "auto": true,
+ "training": {
+  "mode": "half",
+  "cut": 1700000003.03976,
+  "trainFlows": 11,
+  "testFlows": 12,
+  "trainMB": 72.429377,
+  "file": "largeFiles.pcap"
+ },
+ "region": {
+  "ours": 15,
+  "old": 63
+ },
+ "shortMax": 2,
+ "levels": {
+  "referenceMBps": 7.324145911949686,
+  "shares": [
+   0.6,
+   0.85,
+   1,
+   1.15,
+   1.3
+  ]
+ },
+ "status": "finished",
+ "endedAt": "2026-12-04T07:29:16.446Z",
+ "error": null,
+ "results": [
+  {
+   "sys": "ours",
+   "speed": "max",
+   "offeredMBps": null,
+   "keepsUp": null,
+   "totalS": 8.542,
+   "lagS": 8.078,
+   "capacityMBps": 7.49820369936783,
+   "stepDelayMs": {
+    "median": 6040,
+    "p95": 8119,
+    "max": 8119
+   },
+   "alertDelayMs": {
+    "median": 1967,
+    "p95": 4829
+   },
+   "engineS": 10.013088512,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 3,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "old",
+   "speed": "max",
+   "offeredMBps": null,
+   "keepsUp": null,
+   "totalS": 8.745,
+   "lagS": 8.391,
+   "capacityMBps": 7.324145911949686,
+   "stepDelayMs": {
+    "median": 6514,
+    "p95": 8430,
+    "max": 8430
+   },
+   "alertDelayMs": {
+    "median": 1962,
+    "p95": 5131
+   },
+   "engineS": 8.379256825,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 3,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "ours",
+   "speed": 0.19,
+   "offeredMBps": 4.494518800775953,
+   "keepsUp": false,
+   "totalS": 17.048,
+   "lagS": 2.74,
+   "capacityMBps": 3.757018770530268,
+   "stepDelayMs": {
+    "median": 2797,
+    "p95": 3615,
+    "max": 3615
+   },
+   "alertDelayMs": {
+    "median": 1053,
+    "p95": 2268
+   },
+   "engineS": 8.3069383045,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "old",
+   "speed": 0.19,
+   "offeredMBps": 4.494518800775953,
+   "keepsUp": false,
+   "totalS": 17.249,
+   "lagS": 2.826,
+   "capacityMBps": 3.7132387964519684,
+   "stepDelayMs": {
+    "median": 2991,
+    "p95": 3206,
+    "max": 3206
+   },
+   "alertDelayMs": {
+    "median": 1114,
+    "p95": 1953
+   },
+   "engineS": 8.757074382,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "old",
+   "speed": 0.26,
+   "offeredMBps": 6.150394148430252,
+   "keepsUp": false,
+   "totalS": 13.501,
+   "lagS": 3.042,
+   "capacityMBps": 4.7440675505518115,
+   "stepDelayMs": {
+    "median": 3085,
+    "p95": 3598,
+    "max": 3598
+   },
+   "alertDelayMs": {
+    "median": 853,
+    "p95": 2148
+   },
+   "engineS": 8.381103525,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "ours",
+   "speed": 0.26,
+   "offeredMBps": 6.150394148430252,
+   "keepsUp": false,
+   "totalS": 13.55,
+   "lagS": 3.082,
+   "capacityMBps": 4.726911881918819,
+   "stepDelayMs": {
+    "median": 3134,
+    "p95": 3769,
+    "max": 3769
+   },
+   "alertDelayMs": {
+    "median": 1015,
+    "p95": 2367
+   },
+   "engineS": 9.272635782,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "ours",
+   "speed": 0.31,
+   "offeredMBps": 7.333162253897608,
+   "keepsUp": false,
+   "totalS": 11.701,
+   "lagS": 2.889,
+   "capacityMBps": 5.473861721220408,
+   "stepDelayMs": {
+    "median": 2954,
+    "p95": 3268,
+    "max": 3268
+   },
+   "alertDelayMs": {
+    "median": 1058,
+    "p95": 2030
+   },
+   "engineS": 8.947060301,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "old",
+   "speed": 0.31,
+   "offeredMBps": 7.333162253897608,
+   "keepsUp": false,
+   "totalS": 11.478,
+   "lagS": 2.694,
+   "capacityMBps": 5.58021048963234,
+   "stepDelayMs": {
+    "median": 2923,
+    "p95": 3736,
+    "max": 3736
+   },
+   "alertDelayMs": {
+    "median": 1099,
+    "p95": 2231
+   },
+   "engineS": 8.608174491,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "old",
+   "speed": 0.36,
+   "offeredMBps": 8.515930359364962,
+   "keepsUp": false,
+   "totalS": 11.203,
+   "lagS": 3.628,
+   "capacityMBps": 5.71718789609926,
+   "stepDelayMs": {
+    "median": 3472,
+    "p95": 3679,
+    "max": 3679
+   },
+   "alertDelayMs": {
+    "median": 957,
+    "p95": 2064
+   },
+   "engineS": 8.553806809,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "ours",
+   "speed": 0.36,
+   "offeredMBps": 8.515930359364962,
+   "keepsUp": false,
+   "totalS": 11.404,
+   "lagS": 3.784,
+   "capacityMBps": 5.61642020343739,
+   "stepDelayMs": {
+    "median": 3881,
+    "p95": 3958,
+    "max": 3958
+   },
+   "alertDelayMs": {
+    "median": 1201,
+    "p95": 2486
+   },
+   "engineS": 8.924656707,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "ours",
+   "speed": 0.4,
+   "offeredMBps": 9.462144843738848,
+   "keepsUp": false,
+   "totalS": 10.122,
+   "lagS": 3.303,
+   "capacityMBps": 6.327766844497135,
+   "stepDelayMs": {
+    "median": 3219,
+    "p95": 3351,
+    "max": 3351
+   },
+   "alertDelayMs": {
+    "median": 1145,
+    "p95": 1918
+   },
+   "engineS": 8.346077701,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "old",
+   "speed": 0.4,
+   "offeredMBps": 9.462144843738848,
+   "keepsUp": false,
+   "totalS": 11.321,
+   "lagS": 4.508,
+   "capacityMBps": 5.657597032064305,
+   "stepDelayMs": {
+    "median": 4117,
+    "p95": 4549,
+    "max": 4549
+   },
+   "alertDelayMs": {
+    "median": 1219,
+    "p95": 2910
+   },
+   "engineS": 9.2346633255,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 1
+  },
+  {
+   "sys": "old",
+   "speed": 0.19,
+   "offeredMBps": 4.494518800775953,
+   "keepsUp": false,
+   "totalS": 17.63,
+   "lagS": 3.323,
+   "capacityMBps": 3.6329923993193423,
+   "stepDelayMs": {
+    "median": 3482,
+    "p95": 3788,
+    "max": 3788
+   },
+   "alertDelayMs": {
+    "median": 1439,
+    "p95": 2405
+   },
+   "engineS": 11.3244820085,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "ours",
+   "speed": 0.19,
+   "offeredMBps": 4.494518800775953,
+   "keepsUp": false,
+   "totalS": 17.664,
+   "lagS": 3.364,
+   "capacityMBps": 3.625999547101449,
+   "stepDelayMs": {
+    "median": 3405,
+    "p95": 3598,
+    "max": 3598
+   },
+   "alertDelayMs": {
+    "median": 1071,
+    "p95": 2147
+   },
+   "engineS": 9.4181242945,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "ours",
+   "speed": 0.26,
+   "offeredMBps": 6.150394148430252,
+   "keepsUp": false,
+   "totalS": 13.307,
+   "lagS": 2.849,
+   "capacityMBps": 4.813230329901556,
+   "stepDelayMs": {
+    "median": 2885,
+    "p95": 3336,
+    "max": 3336
+   },
+   "alertDelayMs": {
+    "median": 1099,
+    "p95": 2081
+   },
+   "engineS": 8.790787989,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "old",
+   "speed": 0.26,
+   "offeredMBps": 6.150394148430252,
+   "keepsUp": false,
+   "totalS": 13.602,
+   "lagS": 3.142,
+   "capacityMBps": 4.7088410527863545,
+   "stepDelayMs": {
+    "median": 3205,
+    "p95": 3886,
+    "max": 3886
+   },
+   "alertDelayMs": {
+    "median": 1211,
+    "p95": 2208
+   },
+   "engineS": 9.6572617945,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "old",
+   "speed": 0.31,
+   "offeredMBps": 7.333162253897608,
+   "keepsUp": false,
+   "totalS": 12.059,
+   "lagS": 3.251,
+   "capacityMBps": 5.311357160626918,
+   "stepDelayMs": {
+    "median": 3642,
+    "p95": 4032,
+    "max": 4032
+   },
+   "alertDelayMs": {
+    "median": 1106,
+    "p95": 2306
+   },
+   "engineS": 8.400813596,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "ours",
+   "speed": 0.31,
+   "offeredMBps": 7.333162253897608,
+   "keepsUp": false,
+   "totalS": 11.718,
+   "lagS": 2.937,
+   "capacityMBps": 5.465920464243045,
+   "stepDelayMs": {
+    "median": 2982,
+    "p95": 3610,
+    "max": 3610
+   },
+   "alertDelayMs": {
+    "median": 1152,
+    "p95": 2240
+   },
+   "engineS": 8.699643296,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "ours",
+   "speed": 0.36,
+   "offeredMBps": 8.515930359364962,
+   "keepsUp": false,
+   "totalS": 11.089,
+   "lagS": 3.522,
+   "capacityMBps": 5.775963206781495,
+   "stepDelayMs": {
+    "median": 3518,
+    "p95": 3560,
+    "max": 3560
+   },
+   "alertDelayMs": {
+    "median": 1005,
+    "p95": 2109
+   },
+   "engineS": 7.8800509765,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "old",
+   "speed": 0.36,
+   "offeredMBps": 8.515930359364962,
+   "keepsUp": false,
+   "totalS": 10.93,
+   "lagS": 3.354,
+   "capacityMBps": 5.859986825251601,
+   "stepDelayMs": {
+    "median": 3404,
+    "p95": 3570,
+    "max": 3570
+   },
+   "alertDelayMs": {
+    "median": 1004,
+    "p95": 2105
+   },
+   "engineS": 8.526891694,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "old",
+   "speed": 0.4,
+   "offeredMBps": 9.462144843738848,
+   "keepsUp": false,
+   "totalS": 11.001,
+   "lagS": 4.159,
+   "capacityMBps": 5.82216671211708,
+   "stepDelayMs": {
+    "median": 3827,
+    "p95": 4223,
+    "max": 4223
+   },
+   "alertDelayMs": {
+    "median": 917,
+    "p95": 2422
+   },
+   "engineS": 8.5267929155,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "ours",
+   "speed": 0.4,
+   "offeredMBps": 9.462144843738848,
+   "keepsUp": false,
+   "totalS": 10.761,
+   "lagS": 3.925,
+   "capacityMBps": 5.952017098782641,
+   "stepDelayMs": {
+    "median": 3526,
+    "p95": 3982,
+    "max": 3982
+   },
+   "alertDelayMs": {
+    "median": 1013,
+    "p95": 2286
+   },
+   "engineS": 7.947398904,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "ours",
+   "speed": "max",
+   "offeredMBps": null,
+   "keepsUp": null,
+   "totalS": 8.773,
+   "lagS": 8.431,
+   "capacityMBps": 7.3007700900490144,
+   "stepDelayMs": {
+    "median": 6323,
+    "p95": 8472,
+    "max": 8472
+   },
+   "alertDelayMs": {
+    "median": 1751,
+    "p95": 5020
+   },
+   "engineS": 8.8266473225,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 3,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "old",
+   "speed": "max",
+   "offeredMBps": null,
+   "keepsUp": null,
+   "totalS": 8.864,
+   "lagS": 8.345,
+   "capacityMBps": 7.225818592057761,
+   "stepDelayMs": {
+    "median": 6476,
+    "p95": 8387,
+    "max": 8387
+   },
+   "alertDelayMs": {
+    "median": 2014,
+    "p95": 5163
+   },
+   "engineS": 9.1682873895,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 3,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 2
+  },
+  {
+   "sys": "ours",
+   "speed": 0.19,
+   "offeredMBps": 4.494518800775953,
+   "keepsUp": false,
+   "totalS": 16.436,
+   "lagS": 2.152,
+   "capacityMBps": 3.8969126308104163,
+   "stepDelayMs": {
+    "median": 2182,
+    "p95": 2509,
+    "max": 2509
+   },
+   "alertDelayMs": {
+    "median": 806,
+    "p95": 1446
+   },
+   "engineS": 6.5745888095,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "old",
+   "speed": 0.19,
+   "offeredMBps": 4.494518800775953,
+   "keepsUp": false,
+   "totalS": 16.544,
+   "lagS": 2.263,
+   "capacityMBps": 3.871473404255319,
+   "stepDelayMs": {
+    "median": 2293,
+    "p95": 2981,
+    "max": 2981
+   },
+   "alertDelayMs": {
+    "median": 777,
+    "p95": 1937
+   },
+   "engineS": 6.932590985,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "old",
+   "speed": 0.26,
+   "offeredMBps": 6.150394148430252,
+   "keepsUp": false,
+   "totalS": 13.018,
+   "lagS": 2.56,
+   "capacityMBps": 4.9200841911199875,
+   "stepDelayMs": {
+    "median": 2599,
+    "p95": 2736,
+    "max": 2736
+   },
+   "alertDelayMs": {
+    "median": 748,
+    "p95": 1629
+   },
+   "engineS": 7.1293297835,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "ours",
+   "speed": 0.26,
+   "offeredMBps": 6.150394148430252,
+   "keepsUp": false,
+   "totalS": 12.6,
+   "lagS": 2.153,
+   "capacityMBps": 5.083306031746032,
+   "stepDelayMs": {
+    "median": 2184,
+    "p95": 2506,
+    "max": 2506
+   },
+   "alertDelayMs": {
+    "median": 714,
+    "p95": 1553
+   },
+   "engineS": 6.0609377135,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "ours",
+   "speed": 0.31,
+   "offeredMBps": 7.333162253897608,
+   "keepsUp": false,
+   "totalS": 10.943,
+   "lagS": 2.168,
+   "capacityMBps": 5.85302531298547,
+   "stepDelayMs": {
+    "median": 2201,
+    "p95": 2516,
+    "max": 2516
+   },
+   "alertDelayMs": {
+    "median": 754,
+    "p95": 1573
+   },
+   "engineS": 6.3653185175,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "old",
+   "speed": 0.31,
+   "offeredMBps": 7.333162253897608,
+   "keepsUp": false,
+   "totalS": 11.15,
+   "lagS": 2.368,
+   "capacityMBps": 5.744363766816143,
+   "stepDelayMs": {
+    "median": 2407,
+    "p95": 2820,
+    "max": 2820
+   },
+   "alertDelayMs": {
+    "median": 729,
+    "p95": 1731
+   },
+   "engineS": 7.0588624,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 1,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "old",
+   "speed": 0.36,
+   "offeredMBps": 8.515930359364962,
+   "keepsUp": false,
+   "totalS": 9.868,
+   "lagS": 2.288,
+   "capacityMBps": 6.4906420753952165,
+   "stepDelayMs": {
+    "median": 2338,
+    "p95": 2667,
+    "max": 2667
+   },
+   "alertDelayMs": {
+    "median": 729,
+    "p95": 1691
+   },
+   "engineS": 6.8469973925,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "ours",
+   "speed": 0.36,
+   "offeredMBps": 8.515930359364962,
+   "keepsUp": false,
+   "totalS": 10.042,
+   "lagS": 2.472,
+   "capacityMBps": 6.378177255526787,
+   "stepDelayMs": {
+    "median": 2694,
+    "p95": 2843,
+    "max": 2843
+   },
+   "alertDelayMs": {
+    "median": 1188,
+    "p95": 1700
+   },
+   "engineS": 8.1252972865,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "ours",
+   "speed": 0.4,
+   "offeredMBps": 9.462144843738848,
+   "keepsUp": false,
+   "totalS": 8.946,
+   "lagS": 2.141,
+   "capacityMBps": 7.159585960205678,
+   "stepDelayMs": {
+    "median": 2171,
+    "p95": 2646,
+    "max": 2646
+   },
+   "alertDelayMs": {
+    "median": 822,
+    "p95": 1512
+   },
+   "engineS": 6.3384148165,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "old",
+   "speed": 0.4,
+   "offeredMBps": 9.462144843738848,
+   "keepsUp": false,
+   "totalS": 8.813,
+   "lagS": 2.007,
+   "capacityMBps": 7.267633722909338,
+   "stepDelayMs": {
+    "median": 2038,
+    "p95": 2652,
+    "max": 2652
+   },
+   "alertDelayMs": {
+    "median": 709,
+    "p95": 1607
+   },
+   "engineS": 6.5094532985,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 2,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "old",
+   "speed": "max",
+   "offeredMBps": null,
+   "keepsUp": null,
+   "totalS": 6.181,
+   "lagS": 5.829,
+   "capacityMBps": 10.362345251577414,
+   "stepDelayMs": {
+    "median": 4414,
+    "p95": 5870,
+    "max": 5870
+   },
+   "alertDelayMs": {
+    "median": 1308,
+    "p95": 3563
+   },
+   "engineS": 6.660364122,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 3,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  },
+  {
+   "sys": "ours",
+   "speed": "max",
+   "offeredMBps": null,
+   "keepsUp": null,
+   "totalS": 6.283,
+   "lagS": 5.922,
+   "capacityMBps": 10.194120006366385,
+   "stepDelayMs": {
+    "median": 4456,
+    "p95": 5953,
+    "max": 5953
+   },
+   "alertDelayMs": {
+    "median": 1367,
+    "p95": 3581
+   },
+   "engineS": 6.5376955865,
+   "scannedMB": 417.701907,
+   "alerts": 237,
+   "unique": 237,
+   "maxPending": 3,
+   "fingerprint": "a8b0fcd2827f",
+   "rep": 3
+  }
+ ],
+ "summary": {
+  "rows": [
+   {
+    "speed": 0.19,
+    "offeredMBps": 4.494518800775953,
+    "ours": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2147,
+     "alertMedian": 1053,
+     "stepP95": 3598,
+     "lagS": 2.74,
+     "engineS": 8.3069383045,
+     "capacityMBps": 3.757018770530268,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "old": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 1953,
+     "alertMedian": 1114,
+     "stepP95": 3206,
+     "lagS": 2.826,
+     "engineS": 8.757074382,
+     "capacityMBps": 3.7132387964519684,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "identical": true
+   },
+   {
+    "speed": 0.26,
+    "offeredMBps": 6.150394148430252,
+    "ours": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2081,
+     "alertMedian": 1015,
+     "stepP95": 3336,
+     "lagS": 2.849,
+     "engineS": 8.790787989,
+     "capacityMBps": 4.813230329901556,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "old": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2148,
+     "alertMedian": 853,
+     "stepP95": 3598,
+     "lagS": 3.042,
+     "engineS": 8.381103525,
+     "capacityMBps": 4.7440675505518115,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "identical": true
+   },
+   {
+    "speed": 0.31,
+    "offeredMBps": 7.333162253897608,
+    "ours": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2030,
+     "alertMedian": 1058,
+     "stepP95": 3268,
+     "lagS": 2.889,
+     "engineS": 8.699643296,
+     "capacityMBps": 5.473861721220408,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "old": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2231,
+     "alertMedian": 1099,
+     "stepP95": 3736,
+     "lagS": 2.694,
+     "engineS": 8.400813596,
+     "capacityMBps": 5.58021048963234,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "identical": true
+   },
+   {
+    "speed": 0.36,
+    "offeredMBps": 8.515930359364962,
+    "ours": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2109,
+     "alertMedian": 1188,
+     "stepP95": 3560,
+     "lagS": 3.522,
+     "engineS": 8.1252972865,
+     "capacityMBps": 5.775963206781495,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "old": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2064,
+     "alertMedian": 957,
+     "stepP95": 3570,
+     "lagS": 3.354,
+     "engineS": 8.526891694,
+     "capacityMBps": 5.859986825251601,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "identical": true
+   },
+   {
+    "speed": 0.4,
+    "offeredMBps": 9.462144843738848,
+    "ours": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 1918,
+     "alertMedian": 1013,
+     "stepP95": 3351,
+     "lagS": 3.303,
+     "engineS": 7.947398904,
+     "capacityMBps": 6.327766844497135,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "old": {
+     "runs": 3,
+     "keepsUp": false,
+     "alertP95": 2422,
+     "alertMedian": 917,
+     "stepP95": 4223,
+     "lagS": 4.159,
+     "engineS": 8.5267929155,
+     "capacityMBps": 5.82216671211708,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "identical": true
+   },
+   {
+    "speed": "max",
+    "offeredMBps": null,
+    "ours": {
+     "runs": 3,
+     "keepsUp": null,
+     "alertP95": 4829,
+     "alertMedian": 1751,
+     "stepP95": 8119,
+     "lagS": 8.078,
+     "engineS": 8.8266473225,
+     "capacityMBps": 7.49820369936783,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "old": {
+     "runs": 3,
+     "keepsUp": null,
+     "alertP95": 5131,
+     "alertMedian": 1962,
+     "stepP95": 8387,
+     "lagS": 8.345,
+     "engineS": 8.379256825,
+     "capacityMBps": 7.324145911949686,
+     "alerts": 237,
+     "unique": 237,
+     "fingerprints": [
+      "a8b0fcd2827f"
+     ]
+    },
+    "identical": true
+   }
+  ],
+  "head": {
+   "ours": {
+    "maxSustainedSpeed": null,
+    "maxSustainedMBps": null,
+    "capacityMBps": 7.49820369936783,
+    "engineS": 8.3069383045
+   },
+   "old": {
+    "maxSustainedSpeed": null,
+    "maxSustainedMBps": null,
+    "capacityMBps": 7.324145911949686,
+    "engineS": 8.400813596
+   }
+  },
+  "allIdentical": true,
+  "engineSpeedup": 1.0113008292657173,
+  "capacitySpeedup": 1.0237649262467805
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "capture": "smallFlows.pcap",
+ "seconds": 298.5,
+ "step": 1,
+ "wallSeconds": 13.225,
+ "pipelines": {
+  "previous": {
+   "distinct": 2497,
+   "alerts": 3753,
+   "delayMedian": 14.298868179321289,
+   "delayP90": 37.68641209602356,
+   "delayMax": 80.23712611198425,
+   "within1s": 3.4040849018822588,
+   "within5s": 26.03123748498198,
+   "engineSeconds": 1.1973012,
+   "MBscanned": 54.117428
+  },
+  "live": {
+   "distinct": 2497,
+   "alerts": 3624,
+   "delayMedian": 0.4909851551055908,
+   "delayP90": 0.8720440864562988,
+   "delayMax": 1,
+   "within1s": 100,
+   "within5s": 100,
+   "engineSeconds": 1.2693522,
+   "MBscanned": 54.601335
+  },
+  "oracle": {
+   "distinct": 2497,
+   "alerts": 3624,
+   "delayMedian": null,
+   "delayP90": null,
+   "delayMax": null,
+   "within1s": null,
+   "within5s": null,
+   "engineSeconds": 2.9480005,
+   "MBscanned": 60.323793
+  }
+ },
+ "sameAlerts": {
+  "both": 2496,
+  "onlyPrevious": 1,
+  "onlyLive": 1,
+  "liveEarlier": 2412,
+  "liveLater": 0
+ },
+ "liveEarlierBy": {
+  "median": 14,
+  "p90": 37,
+  "max": 79.50534391403198
+ }
+}

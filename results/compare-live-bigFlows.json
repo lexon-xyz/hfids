@@ -1,0 +1,42 @@
+{
+ "capture": "bigFlows.pcap",
+ "seconds": 300,
+ "step": 1,
+ "wallSeconds": 200.008,
+ "pipelines": {
+  "previous": {
+   "distinct": 77414,
+   "alerts": 156584,
+   "delayMedian": null,
+   "delayP90": null,
+   "delayMax": null,
+   "within1s": null,
+   "within5s": null,
+   "engineSeconds": 26.4006581,
+   "MBscanned": 1340.251674
+  },
+  "live": {
+   "distinct": 77211,
+   "alerts": 147725,
+   "delayMedian": null,
+   "delayP90": null,
+   "delayMax": null,
+   "within1s": null,
+   "within5s": null,
+   "engineSeconds": 30.5327024,
+   "MBscanned": 1394.758818
+  }
+ },
+ "sameAlerts": {
+  "both": 77166,
+  "onlyPrevious": 248,
+  "onlyLive": 45,
+  "liveEarlier": 67247,
+  "liveLater": 0
+ },
+ "liveEarlierBy": {
+  "median": 15,
+  "p90": 23,
+  "max": 298.99982714653015
+ }
+}

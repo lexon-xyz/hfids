@@ -1,0 +1,70 @@
+{
+ "id": "20261204-230035",
+ "startedAt": "2026-12-05T07:00:35.734Z",
+ "file": "smallFlows.pcap",
+ "MB": 4.777152,
+ "packets": 7122,
+ "captureSec": 208.04821395874023,
+ "speeds": [
+  "max"
+ ],
+ "reps": 1,
+ "cpu": "AMD EPYC 7C13 64-Core Processor",
+ "cores": 8,
+ "workers": 7,
+ "kernel": "avx2",
+ "avx512vbmi": false,
+ "rules": 55190,
+ "engine": {
+  "ours": "chunk-parallel (L=64, 15 states)",
+  "old": "original IDS: Hyperflex (63 states), no short-pattern filter"
+ },
+ "baseline": "original",
+ "auto": true,
+ "training": {
+  "mode": "half",
+  "cut": 1295981660.144937,
+  "trainFlows": 316,
+  "testFlows": 316,
+  "trainMB": 4.439379,
+  "file": "smallFlows.pcap"
+ },
+ "region": {
+  "ours": 15,
+  "old": 63,
+  "oldBest": 63
+ },
+ "shortMax": 2,
+ "status": "stopped",
+ "endedAt": "2026-12-05T07:01:12.496Z",
+ "error": null,
+ "results": [],
+ "summary": {
+  "rows": [
+   {
+    "speed": "max",
+    "offeredMBps": null,
+    "ours": null,
+    "old": null,
+    "identical": null
+   }
+  ],
+  "head": {
+   "ours": {
+    "maxSustainedSpeed": null,
+    "maxSustainedMBps": null,
+    "capacityMBps": null,
+    "engineS": null
+   },
+   "old": {
+    "maxSustainedSpeed": null,
+    "maxSustainedMBps": null,
+    "capacityMBps": null,
+    "engineS": null
+   }
+  },
+  "allIdentical": true,
+  "engineSpeedup": null,
+  "capacitySpeedup": null
+ }
+}

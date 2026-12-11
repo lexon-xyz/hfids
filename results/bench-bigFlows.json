@@ -1,0 +1,490 @@
+{
+ "date": "2026-11-30T10:15:14.382Z",
+ "cpu": "AMD EPYC 7C13 64-Core Processor",
+ "cpus": 8,
+ "features": {
+  "avx2": true,
+  "avx512vbmi": false,
+  "bestKernel": "avx2"
+ },
+ "node": "v26.13.1",
+ "pcap": "bigFlows.pcap",
+ "ruleSets": [
+  "et",
+  "snort"
+ ],
+ "ruleStats": {
+  "et": {
+   "files": 53,
+   "lines": 53096,
+   "parsed": 53096,
+   "loaded": 51311,
+   "skipped": {
+    "no content": 1292,
+    "unsupported buffer": 414,
+    "protocol icmp": 62,
+    "only negated contents": 1,
+    "mixes pkt and app buffers": 15,
+    "protocol bittorrent-dht": 1
+   }
+  },
+  "snort": {
+   "files": 1,
+   "lines": 4041,
+   "parsed": 4041,
+   "loaded": 3879,
+   "skipped": {
+    "protocol icmp": 42,
+    "no content": 119,
+    "only negated contents": 1
+   }
+  }
+ },
+ "trafficStats": {
+  "packets": 791615,
+  "decoded": 787029,
+  "tcpFlows": 22312,
+  "tcpBytes": 266046446,
+  "udpPackets": 152901,
+  "udpBytes": 32730357,
+  "gaps": 3,
+  "http": 20145,
+  "dns": 2221,
+  "tls": 1263,
+  "loadMs": 5880
+ },
+ "groupSize": 200,
+ "autoMin": 4096,
+ "reps": 3,
+ "regions": [
+  {
+   "region": 15,
+   "summary": {
+    "rules": 55190,
+    "lists": 69,
+    "patterns": 48037,
+    "groups": 298,
+    "states": 629294,
+    "tableMB": 82.3,
+    "buildMs": 1595
+   },
+   "trainBytes": 526921765,
+   "buffers": 436372,
+   "bytes": 380831422,
+   "longBytes": 295891807,
+   "configs": [
+    {
+     "name": "dfa x1",
+     "mode": "dfa",
+     "threads": 1,
+     "s": 10.4518807,
+     "sLong": 8.8715865,
+     "f": null,
+     "r": null,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "hyperflex x1",
+     "mode": "hyperflex",
+     "threads": 1,
+     "s": 8.5326462,
+     "sLong": 7.010902,
+     "f": null,
+     "r": 0.016245825741599194,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "hyperflex x8 groups",
+     "mode": "hyperflex",
+     "threads": 8,
+     "par": "groups",
+     "s": 3.6891672,
+     "sLong": 2.2372233,
+     "f": null,
+     "r": 0.016245825741599194,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L16 x1",
+     "mode": "auto",
+     "L": 16,
+     "threads": 1,
+     "par": "chunks",
+     "s": 6.7155134,
+     "sLong": 5.0444988,
+     "f": 0.16406517047218916,
+     "r": 0.025204707320351624,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L16 x8",
+     "mode": "auto",
+     "L": 16,
+     "threads": 8,
+     "par": "chunks",
+     "s": 7.8162689,
+     "sLong": 6.3778648,
+     "f": 0.16406517047218916,
+     "r": 0.025204707320351624,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x1",
+     "mode": "auto",
+     "L": 32,
+     "threads": 1,
+     "par": "chunks",
+     "s": 6.7717253,
+     "sLong": 5.1177276,
+     "f": 0.23806669506183106,
+     "r": 0.025204707320351624,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x8",
+     "mode": "auto",
+     "L": 32,
+     "threads": 8,
+     "par": "chunks",
+     "s": 5.5805455,
+     "sLong": 4.2175014,
+     "f": 0.23806669506183106,
+     "r": 0.025204707320351624,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L64 x1",
+     "mode": "auto",
+     "L": 64,
+     "threads": 1,
+     "par": "chunks",
+     "s": 7.1144379,
+     "sLong": 5.4405008,
+     "f": 0.33422363289178136,
+     "r": 0.025204707320351624,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L64 x8",
+     "mode": "auto",
+     "L": 64,
+     "threads": 8,
+     "par": "chunks",
+     "s": 4.6783953,
+     "sLong": 3.3144199,
+     "f": 0.33422363289178136,
+     "r": 0.025204707320351624,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x8 groups",
+     "mode": "auto",
+     "L": 32,
+     "threads": 8,
+     "par": "groups",
+     "s": 3.1802696,
+     "sLong": 1.7134485,
+     "f": 0.23806669506183106,
+     "r": 0.025204707320351624,
+     "mismatches": 0,
+     "matches": 17013641
+    }
+   ]
+  },
+  {
+   "region": 31,
+   "summary": {
+    "rules": 55190,
+    "lists": 69,
+    "patterns": 48037,
+    "groups": 298,
+    "states": 629294,
+    "tableMB": 82.3,
+    "buildMs": 1630
+   },
+   "trainBytes": 526921765,
+   "buffers": 436372,
+   "bytes": 380831422,
+   "longBytes": 295891807,
+   "configs": [
+    {
+     "name": "dfa x1",
+     "mode": "dfa",
+     "threads": 1,
+     "s": 10.4410922,
+     "sLong": 8.861682,
+     "f": null,
+     "r": null,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "hyperflex x1",
+     "mode": "hyperflex",
+     "threads": 1,
+     "s": 8.2253513,
+     "sLong": 6.6802663,
+     "f": null,
+     "r": 0.011695685235836783,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "hyperflex x8 groups",
+     "mode": "hyperflex",
+     "threads": 8,
+     "par": "groups",
+     "s": 3.3689372,
+     "sLong": 2.1041764,
+     "f": null,
+     "r": 0.011695685235836783,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L16 x1",
+     "mode": "auto",
+     "L": 16,
+     "threads": 1,
+     "par": "chunks",
+     "s": 6.8742316,
+     "sLong": 5.4100676,
+     "f": 0.1335259194015187,
+     "r": 0.017818346441571955,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L16 x8",
+     "mode": "auto",
+     "L": 16,
+     "threads": 8,
+     "par": "chunks",
+     "s": 7.8164229,
+     "sLong": 6.4445827,
+     "f": 0.1335259194015187,
+     "r": 0.017818346441571955,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x1",
+     "mode": "auto",
+     "L": 32,
+     "threads": 1,
+     "par": "chunks",
+     "s": 7.1642817,
+     "sLong": 5.6757639,
+     "f": 0.20183373597629692,
+     "r": 0.017818346441571955,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x8",
+     "mode": "auto",
+     "L": 32,
+     "threads": 8,
+     "par": "chunks",
+     "s": 5.7614694,
+     "sLong": 4.3537968,
+     "f": 0.20183373597629692,
+     "r": 0.017818346441571955,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L64 x1",
+     "mode": "auto",
+     "L": 64,
+     "threads": 1,
+     "par": "chunks",
+     "s": 7.4007221,
+     "sLong": 5.765815,
+     "f": 0.291223127914962,
+     "r": 0.017818346441571955,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L64 x8",
+     "mode": "auto",
+     "L": 64,
+     "threads": 8,
+     "par": "chunks",
+     "s": 4.7783556,
+     "sLong": 3.4607904,
+     "f": 0.291223127914962,
+     "r": 0.017818346441571955,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x8 groups",
+     "mode": "auto",
+     "L": 32,
+     "threads": 8,
+     "par": "groups",
+     "s": 3.2013453,
+     "sLong": 1.9358297,
+     "f": 0.20183373597629692,
+     "r": 0.017818346441571955,
+     "mismatches": 0,
+     "matches": 17013641
+    }
+   ]
+  },
+  {
+   "region": 63,
+   "summary": {
+    "rules": 55190,
+    "lists": 69,
+    "patterns": 48037,
+    "groups": 298,
+    "states": 629294,
+    "tableMB": 82.3,
+    "buildMs": 1680
+   },
+   "trainBytes": 526921765,
+   "buffers": 436372,
+   "bytes": 380831422,
+   "longBytes": 295891807,
+   "configs": [
+    {
+     "name": "dfa x1",
+     "mode": "dfa",
+     "threads": 1,
+     "s": 11.0745091,
+     "sLong": 9.3743549,
+     "f": null,
+     "r": null,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "hyperflex x1",
+     "mode": "hyperflex",
+     "threads": 1,
+     "s": 7.6162725,
+     "sLong": 6.3589875,
+     "f": null,
+     "r": 0.006336262405535555,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "hyperflex x8 groups",
+     "mode": "hyperflex",
+     "threads": 8,
+     "par": "groups",
+     "s": 3.1910681,
+     "sLong": 1.9710177,
+     "f": null,
+     "r": 0.006336262405535555,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L16 x1",
+     "mode": "auto",
+     "L": 16,
+     "threads": 1,
+     "par": "chunks",
+     "s": 12.4693486,
+     "sLong": 10.9394908,
+     "f": 0.08313985688710485,
+     "r": 0.011208285367217264,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L16 x8",
+     "mode": "auto",
+     "L": 16,
+     "threads": 8,
+     "par": "chunks",
+     "s": 8.8168552,
+     "sLong": 7.5235541,
+     "f": 0.08313985688710485,
+     "r": 0.011208285367217264,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x1",
+     "mode": "auto",
+     "L": 32,
+     "threads": 1,
+     "par": "chunks",
+     "s": 12.9215853,
+     "sLong": 11.4863957,
+     "f": 0.1410022059686254,
+     "r": 0.011208285367217264,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x8",
+     "mode": "auto",
+     "L": 32,
+     "threads": 8,
+     "par": "chunks",
+     "s": 7.0925781,
+     "sLong": 5.8161808,
+     "f": 0.1410022059686254,
+     "r": 0.011208285367217264,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L64 x1",
+     "mode": "auto",
+     "L": 64,
+     "threads": 1,
+     "par": "chunks",
+     "s": 11.7591612,
+     "sLong": 10.355999,
+     "f": 0.22518289494110882,
+     "r": 0.011208285367217264,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L64 x8",
+     "mode": "auto",
+     "L": 64,
+     "threads": 8,
+     "par": "chunks",
+     "s": 5.2373519,
+     "sLong": 4.1248363,
+     "f": 0.22518289494110882,
+     "r": 0.011208285367217264,
+     "mismatches": 0,
+     "matches": 17013641
+    },
+    {
+     "name": "chunked L32 x8 groups",
+     "mode": "auto",
+     "L": 32,
+     "threads": 8,
+     "par": "groups",
+     "s": 4.3027973,
+     "sLong": 3.1280741,
+     "f": 0.1410022059686254,
+     "r": 0.011208285367217264,
+     "mismatches": 0,
+     "matches": 17013641
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+hfids - IDS with chunk-parallel pattern matching
+
+Nothing to install. Needs: Windows 10/11 or Windows Server, 64-bit Intel or AMD processor.
+
+START: double-click START-HFIDS.bat
+
+  1. Windows asks for administrator rights: click Yes (needed for live traffic;
+     with No it still works, but only on recordings).
+  2. The browser opens http://localhost:8080. Loading the rules takes about a minute.
+  3. On the Monitor page choose "Network interface" (live) or "Recording (demo)",
+     then press Start monitoring.
+  Keep the black window open; close it to stop hfids.
+
+  Live capture uses Windows' built-in pktmon; if Wireshark is installed its faster
+  dumpcap is used instead.
+
+COMPARISON (improved IDS vs original IDS): open the Comparison page and press
+  Start comparison. It replays datapcapslargeFiles.pcap (trained on the first
+  half, tested on the second), 3 repetitions, about 15-20 minutes. Results are
+  saved in logsstress and listed in the dropdown at the top right; earlier
+  results (e.g. 1.22x and 1.26x more traffic, identical alerts) are included.
+  Speeds depend on the processor: the numbers above were measured on an
+  AMD EPYC 7C13 (AVX2). Close other programs while measuring.
+  Advanced settings: other recordings, the engine-only comparison, etc.
+
+Own recordings: copy .pcap / .pcapng files into data\pcaps.
+Own rules: Suricata-style .rules files into data\rules\et-open,
+           Snort 3 .rules files into data\rules\snort3-community.
+Every monitoring session is saved in logs\runs.

@@ -1,0 +1,4 @@
+# Unpacked on first start from the .gz files (too big for GitHub)
+data/pcaps/largeFiles.pcap
+data/pcaps/bigFlows.pcap
+data/pcaps/*.tmp

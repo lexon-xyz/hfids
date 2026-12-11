@@ -1,0 +1,24 @@
+{
+  "name": "hfids",
+  "version": "0.1.0",
+  "description": "IDS pattern-matching system: Hyperflex hyper region + chunk-parallel matching (thesis prototype)",
+  "type": "commonjs",
+  "bin": {
+    "hfids": "bin/hfids.js",
+    "hfids-ui": "bin/hfids-ui.js"
+  },
+  "scripts": {
+    "build": "node scripts/build-engine.js",
+    "fetch": "node scripts/fetch-data.js",
+    "test": "node --test test/",
+    "bench": "node scripts/bench.js",
+    "ui": "node bin/hfids-ui.js --open"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "koffi": "^3.3.8"
+  }
+}

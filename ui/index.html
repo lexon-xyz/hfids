@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hfids · intrusion detection</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 4v6c0 5.5-3.8 9.5-9 10-5.2-.5-9-4.5-9-10V6z' fill='%2338bdf8'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f17; --side: #0e131d; --panel: #121826; --panel-2: #172033; --row: #141c2b; --hover: #1b2539;
+    --line: #232d42; --text: #e6eaf2; --text-2: #8b95ab; --text-3: #5d6880;
+    --accent: #38bdf8; --ours: #38bdf8; --old: #a78bfa;
+    --high: #f43f5e; --med: #f59e0b; --low: #60a5fa; --info: #94a3b8; --ok: #22c55e;
+    --sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Mono", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.45 var(--sans); }
+  .app { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--side) 220px, var(--bg) 220px); }
+  @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .side { position: static !important; height: auto !important; } }
+
+  /* sidebar */
+  .side { background: var(--side); border-right: 1px solid var(--line); padding: 18px 12px; position: sticky; top: 0; height: 100vh; align-self: start; display: flex; flex-direction: column; gap: 4px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; font-weight: 800; font-size: 16px; }
+  .brand svg { width: 26px; height: 26px; color: var(--accent); }
+  .brand small { display: block; font-weight: 500; color: var(--text-3); font-size: 11.5px; }
+  .nav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; color: var(--text-2); text-decoration: none; font-weight: 600; }
+  .nav a svg { width: 17px; height: 17px; }
+  .nav a:hover { background: var(--hover); color: var(--text); }
+  .nav a.on { background: var(--panel-2); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+  .side .grow { flex: 1; }
+  .sensor { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--text-2); }
+  .sensor b { color: var(--text); display: flex; align-items: center; gap: 7px; font-size: 13px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); display: inline-block; flex: none; }
+  .dot.running { background: var(--ok); box-shadow: 0 0 0 3px rgba(34,197,94,.18); animation: pulse 1.4s infinite; }
+  .dot.starting { background: var(--med); }
+  .dot.error { background: var(--high); }
+  .dot.ready, .dot.finished { background: var(--accent); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
+
+  /* main */
+  main { padding: 22px 28px 40px; min-width: 0; }
+  .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .top h1 { margin: 0; font-size: 20px; font-weight: 700; }
+  .top .sub { color: var(--text-2); font-size: 13px; }
+  .grow { flex: 1; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+  .panel h3 { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g21 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  @media (max-width: 1100px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g21, .g3 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .g2, .g4 { grid-template-columns: minmax(0, 1fr); } }
+
+  /* controls */
+  select, input[type=search] { font: 500 13.5px var(--sans); color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  select { appearance: none; padding-right: 28px; background: var(--panel-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b95ab' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center; }
+  select option { background: var(--panel); }
+  input[type=search] { width: 260px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn { font: 700 13.5px var(--sans); border-radius: 8px; padding: 8px 16px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); cursor: pointer; display: inline-flex; gap: 7px; align-items: center; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #04121c; }
+  .btn.danger:not(:disabled) { color: var(--high); border-color: rgba(244,63,94,.5); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--panel-2); color: var(--text-2); font: 600 13px var(--sans); padding: 8px 13px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--hover); color: var(--text); }
+  .chip { border: 1px solid var(--line); background: var(--panel-2); color: var(--text-2); font: 600 12.5px var(--sans); padding: 6px 11px; border-radius: 99px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .chip[aria-pressed="true"] { color: var(--text); border-color: var(--text-3); background: var(--hover); }
+  .bar-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .msg { margin-top: 10px; padding: 8px 12px; border-radius: 8px; font-size: 13px; border: 1px solid rgba(245,158,11,.4); background: rgba(245,158,11,.07); }
+  .msg.err { border-color: rgba(244,63,94,.5); background: rgba(244,63,94,.07); }
+
+  /* kpis */
+  .kpi .k { color: var(--text-2); font-size: 12.5px; font-weight: 600; }
+  .kpi .v { font: 700 26px/1.2 var(--sans); font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .kpi .s { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .duo > div { border-left: 3px solid var(--ours); padding-left: 10px; }
+  .duo > div.old { border-left-color: var(--old); }
+  .duo .v { font: 700 22px/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+  .duo .l { font-size: 11.5px; color: var(--text-2); }
+  .good { color: var(--ok); }
+
+  /* severity */
+  .sev { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  .sev.s1 { color: var(--high); background: rgba(244,63,94,.12); }
+  .sev.s2 { color: var(--med); background: rgba(245,158,11,.12); }
+  .sev.s3 { color: var(--low); background: rgba(96,165,250,.12); }
+  .sev.s4 { color: var(--info); background: rgba(148,163,184,.12); }
+  .sys-tag { font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 5px; }
+  .sys-tag.ours { color: var(--ours); background: rgba(56,189,248,.12); }
+  .sys-tag.old { color: var(--old); background: rgba(167,139,250,.12); }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--text-3); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:hover { background: var(--hover); }
+  tr.click { cursor: pointer; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.n { white-space: nowrap; }
+  .panel { overflow-x: auto; }
+  .panel td.sig { max-width: 0; width: 60%; }
+  .kpi, .grid > .panel.kpi { overflow: hidden; }
+  td.mono { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+  td.sig { max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .muted { color: var(--text-2); }
+  .tiny { font-size: 12px; color: var(--text-3); }
+  .empty { color: var(--text-2); text-align: center; padding: 28px 0; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--text-2); font-size: 13px; }
+
+  /* charts */
+  .chart { position: relative; }
+  .chart svg { width: 100%; display: block; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; display: none; white-space: nowrap; font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #0b1220; border: 1px solid var(--line); z-index: 2; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--text-2); }
+  .legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: 3px; margin-right: 6px; }
+  .hbar { display: grid; grid-template-columns: 90px minmax(0, 1fr) 54px; gap: 10px; align-items: center; margin: 7px 0; font-size: 12.5px; }
+  .hbar .t { height: 10px; background: var(--panel-2); border-radius: 5px; overflow: hidden; }
+  .hbar .f { height: 100%; border-radius: 5px; background: var(--ours); }
+  .hbar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-2); }
+  .toprow { margin: 0 0 11px; }
+  .toprow .tl { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; margin-bottom: 4px; }
+  .toprow .tl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toprow .tl b { font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 600; }
+  .toprow .t { height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
+  .toprow .f { height: 100%; background: var(--ours); border-radius: 3px; }
+
+  /* progress */
+  .prog { height: 4px; background: var(--panel-2); border-radius: 4px; overflow: hidden; margin-top: 10px; }
+  .prog > div { height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+
+  /* drawer */
+  .drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(520px, 100vw); background: var(--panel); border-left: 1px solid var(--line); box-shadow: -20px 0 40px rgba(0,0,0,.4); padding: 20px 22px; overflow: auto; z-index: 10; }
+  .drawer h2 { margin: 0 0 6px; font-size: 16px; }
+  .drawer dl { display: grid; grid-template-columns: 130px 1fr; gap: 7px 12px; font-size: 13px; margin: 16px 0; }
+  .drawer dt { color: var(--text-2); }
+  .drawer dd { margin: 0; word-break: break-word; }
+  .drawer pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 12px/1.5 var(--mono); overflow: auto; color: var(--text-2); }
+  .x { position: absolute; top: 14px; right: 14px; }
+  .feeds { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 1000px) { .feeds { grid-template-columns: minmax(0, 1fr); } }
+  .feed h3 .sys-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .feed-list { display: grid; gap: 6px; max-height: 520px; overflow: auto; }
+  .fi { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; background: var(--row); border-left: 3px solid var(--line); }
+  .fi.s1 { border-left-color: var(--high); } .fi.s2 { border-left-color: var(--med); } .fi.s3 { border-left-color: var(--low); }
+  .fi .tm { font: 12px var(--mono); color: var(--text-2); }
+  .fi .m { font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fi .d { font-size: 11.5px; color: var(--text-3); font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fi .r { text-align: right; font-size: 12px; white-space: nowrap; }
+  .fi .lat { color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+  .badge.first { color: var(--ok); background: rgba(34,197,94,.12); }
+  .badge.later { color: var(--med); background: rgba(245,158,11,.12); }
+  .badge.same { color: var(--text-2); background: var(--panel-2); }
+  .badge.wait { color: var(--text-3); background: var(--panel-2); }
+  .navlabel { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); padding: 14px 12px 6px; }
+  .sevbar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--panel-2); margin: 6px 0 10px; }
+  .sevbar > div { height: 100%; }
+  .kv { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .kv:last-child { border-bottom: 0; }
+  .kv span { color: var(--text-2); flex: none; }
+  .kv { gap: 12px; }
+  .kv b { font-variant-numeric: tabular-nums; font-weight: 600; font-family: var(--mono); font-size: 12.5px; }
+  .feed-list.tall { max-height: 640px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 4v6c0 5.5-3.8 9.5-9 10-5.2-.5-9-4.5-9-10V6z" opacity=".9"/></svg><div>hfids<small>Intrusion detection</small></div></div>
+    <nav class="nav">
+      <div class="navlabel">Live</div>
+      <a href="#/live" data-p="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Monitor</a>
+      <a href="#/alerts" data-p="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>Alerts</a>
+      <div class="navlabel">Evaluation</div>
+      <a href="#/compare" data-p="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M6 16l4-6 4 3 5-8"/></svg>Comparison</a>
+    </nav>
+    <div class="grow"></div>
+    <div class="sensor"><b><span class="dot starting" id="sDot"></span><span id="sState">Starting</span></b><div id="sInfo">Loading rules…</div></div>
+  </aside>
+
+  <main>
+    <!-- ===================== LIVE MONITOR ===================== -->
+    <section data-page="live">
+      <div class="top"><h1>Live monitor</h1><span class="sub">Our system (chunk-parallel engine) watching the network</span><span class="grow"></span><span class="tiny" id="ovSub"></span></div>
+      <div class="panel" style="margin-bottom:16px">
+        <div class="bar-controls">
+          <div class="seg" role="group" aria-label="Source">
+            <button id="mOn" aria-pressed="true">Network interface</button>
+            <button id="mOff" aria-pressed="false" title="For a demo without a network: play back a recording as if it were live">Recording (demo)</button>
+          </div>
+          <select id="iface" aria-label="Interface"></select>
+          <select id="file" aria-label="Recording" hidden></select>
+          <select id="speed" aria-label="Playback speed" hidden><option value="1">Real time</option><option value="10" selected>10× speed</option></select>
+          <span class="grow"></span>
+          <button class="btn primary" id="start" disabled>Start monitoring</button>
+          <button class="btn danger" id="stop" disabled>Stop</button>
+        </div>
+        <div class="prog"><div id="prog"></div></div>
+        <div class="tiny" style="margin-top:8px" id="stepLine"></div>
+        <div id="note"></div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="panel kpi"><div class="k">Alerts</div><div class="v" id="kAlerts">–</div><div class="s" id="kAlerts2"></div></div>
+        <div class="panel kpi"><div class="k">High severity</div><div class="v" id="kHigh" style="color:var(--high)">–</div><div class="s" id="kHigh2"></div></div>
+        <div class="panel kpi"><div class="k">Different attacks</div><div class="v" id="kRules">–</div><div class="s" id="kRules2"></div></div>
+        <div class="panel kpi"><div class="k">Connections</div><div class="v" id="kConn">–</div><div class="s" id="kConn2"></div></div>
+      </div>
+
+      <div class="grid g21" style="margin-bottom:16px">
+        <div class="panel feed"><h3>Live alerts<span class="grow"></span><a class="tiny" href="#/alerts" style="color:var(--accent)">Search all alerts</a></h3><div class="feed-list tall" id="feed"></div></div>
+        <div class="grid" style="align-content:start">
+          <div class="panel"><h3>Severity</h3><div class="sevbar" id="sevBar"></div><div id="sevList"></div></div>
+          <div class="panel"><h3>Top signatures</h3><div id="topSig"></div></div>
+          <div class="panel"><h3>Top sources</h3><div id="topSrc"></div></div>
+        </div>
+      </div>
+
+      <div class="panel"><h3>Alerts per second (last 2 minutes)</h3><div class="chart" id="trChart"><svg height="170"></svg><div class="tip"></div></div></div>
+    </section>
+
+    <!-- ===================== ALERTS ===================== -->
+    <section data-page="alerts" hidden>
+      <div class="top"><h1>Alerts</h1><span class="grow"></span><select id="aRun" aria-label="Session"></select></div>
+      <div class="panel">
+        <div class="bar-controls" style="margin-bottom:12px">
+          <input type="search" id="aQ" placeholder="Search signature, IP, SID…" aria-label="Search">
+          <button class="chip" data-sev="1" aria-pressed="false"><span class="dot" style="background:var(--high)"></span>High</button>
+          <button class="chip" data-sev="2" aria-pressed="false"><span class="dot" style="background:var(--med)"></span>Medium</button>
+          <button class="chip" data-sev="3" aria-pressed="false"><span class="dot" style="background:var(--low)"></span>Low</button>
+          <span class="grow"></span><span class="muted" id="aCount"></span>
+        </div>
+        <table><thead><tr><th>Time</th><th>Severity</th><th>Signature</th><th>Source</th><th>Destination</th><th>App</th></tr></thead><tbody id="aBody"></tbody></table>
+        <div class="pager"><button class="btn" id="aPrev">‹ Newer</button><span id="aPage"></span><button class="btn" id="aNext">Older ›</button></div>
+      </div>
+    </section>
+
+    <!-- ===================== STRESS ===================== -->
+    <section data-page="compare" hidden>
+      <div class="top"><h1>Comparison</h1><span class="sub">Recorded traffic replayed through our system and the old system (Hyperflex), one at a time, faster and faster</span><span class="grow"></span><select id="stSaved" aria-label="Saved stress tests"></select></div>
+      <div class="panel" style="margin-bottom:16px">
+        <div class="bar-controls">
+          <div style="min-width:0"><b>Improved IDS vs original IDS</b><div class="tiny">largeFiles.pcap · trained on the 1st half, tested on the 2nd · 3 repetitions · about 15–20 minutes</div></div>
+          <span class="grow"></span>
+          <a href="#" id="stAdvT" class="tiny" style="color:var(--text-3)">Advanced settings</a>
+          <button class="btn primary" id="stQuick">Start comparison</button><button class="btn danger" id="stStop" disabled>Stop</button>
+        </div>
+        <div class="bar-controls" id="stAdv" hidden style="margin-top:12px">
+          <select id="stFile" aria-label="Recording"></select>
+          <div class="seg" role="group" aria-label="Speeds"><button id="stAuto" aria-pressed="true" title="Measure both capacities, then replay at 60–130% of the old system's capacity">Automatic</button><button id="stFixed" aria-pressed="false">Fixed speeds</button></div>
+          <span id="stSpeeds" hidden></span>
+          <select id="stTrain" aria-label="Training" title="Which traffic the hyper regions are trained on"><option value="half" selected>Train on 1st half, test on 2nd</option><option value="default">Start-up training, whole recording</option></select>
+          <select id="stBase" aria-label="Compare against" title="What the old system is"><option value="engine" selected>Vs. Hyperflex engine (only the engine differs)</option><option value="original">Vs. original IDS (before this work)</option></select>
+          <select id="stOldReg" aria-label="Hyperflex region size" title="Hyperflex's hyper-region size"><option value="best" selected>Hyperflex at its best size (63 states)</option><option value="same">Hyperflex at our size (15 states)</option></select>
+          <select id="stReps" aria-label="Repetitions"><option value="1">1 repetition</option><option value="3" selected>3 repetitions (median)</option></select>
+          <span class="grow"></span>
+          <button class="btn" id="stRun">Run with these settings</button>
+        </div>
+        <div class="prog"><div id="stProg"></div></div>
+        <div class="tiny" style="margin-top:8px" id="stLine">Each run replays the whole recording through one system. Systems take turns, so they never compete for the processor.</div>
+        <div id="stNote"></div>
+      </div>
+      <div id="stBody"><div class="panel empty">No comparison yet. Choose a recording and press Run.</div></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-label="Alert details"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (n, d = 0) => n == null || Number.isNaN(n) ? '–' : Number(n).toLocaleString('en', { maximumFractionDigits: d, minimumFractionDigits: d });
+const short = n => n == null ? '–' : n >= 1e6 ? fmt(n / 1e6, 1) + 'M' : n >= 1e4 ? fmt(n / 1e3, 1) + 'k' : fmt(n);
+const mb = m => m == null ? '–' : m >= 1000 ? fmt(m / 1000, 2) + ' GB' : fmt(m, m < 10 ? 1 : 0) + ' MB';
+const secs = s => { if (s == null) return '–'; if (s < 59.5) return fmt(s, s < 10 ? 1 : 0) + ' s'; const r = Math.round(s); return `${Math.floor(r / 60)} min ${r % 60} s`; };
+const hms = iso => iso ? iso.slice(11, 19) : '–';
+const when = iso => { const d = new Date(iso); return d.toLocaleDateString('en', { month: 'short', day: 'numeric' }) + ' ' + d.toTimeString().slice(0, 5); };
+const post = (u, b) => fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b || {}) }).then(r => r.json());
+const get = u => fetch(u).then(r => r.json());
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const SEV = { 1: 'High', 2: 'Medium', 3: 'Low', 4: 'Info' };
+const sevTag = s => `<span class="sev s${s || 3}">${SEV[s] || 'Low'}</span>`;
+
+let S = null, sources = null, mode = 'online', runs = [], page = 'live';
+
+// ---------------- routing
+function route() {
+  page = (location.hash.match(/#\/(\w+)/) || [])[1] || 'live';
+  if (!['live', 'alerts', 'compare'].includes(page)) page = 'live';
+  document.querySelectorAll('[data-page]').forEach(s => s.hidden = s.dataset.page !== page);
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.p === page));
+  if (page === 'compare') { stLastDone = -1; loadStressList(); }
+  if (page === 'alerts') loadRuns(true).then(loadAlerts);
+}
+window.addEventListener('hashchange', route);
+
+// ---------------- monitor controls
+function setMode(m) {
+  mode = m;
+  $('mOn').setAttribute('aria-pressed', m === 'online'); $('mOff').setAttribute('aria-pressed', m === 'offline');
+  $('file').hidden = $('speed').hidden = m !== 'offline'; $('iface').hidden = m !== 'online';
+  note(); buttons();
+}
+$('mOff').onclick = () => setMode('offline');
+$('mOn').onclick = () => setMode('online');
+function note(err) {
+  let n = err ? `<div class="msg err">${esc(err)}</div>` : '';
+  if (!n && mode === 'online' && sources && (!sources.interfaces.length || !sources.admin)) n = '<div class="msg">Live capture needs administrator rights. Start the console with start-dashboard-live.bat.</div>';
+  $('note').innerHTML = n;
+}
+async function loadSources() {
+  sources = await get('/api/sources');
+  const files = sources.files.map(f => `<option value="${esc(f.file)}">${esc(f.name)} · ${f.MB} MB</option>`).join('');
+  $('file').innerHTML = files || '<option value="">No recordings in data/pcaps</option>';
+  $('stFile').innerHTML = files;
+  const sm = sources.files.find(f => /smallFlows/i.test(f.name)); if (sm) { $('file').value = sm.file; $('stFile').value = sm.file; }
+  $('iface').innerHTML = sources.interfaces.filter(x => x.backend !== 'command').map(x => `<option value="${sources.interfaces.indexOf(x)}">${esc(x.name.replace(/ \(Windows pktmon.*\)/, ''))}</option>`).join('') || '<option value="">No interface available</option>';
+  note(); buttons();
+}
+function buttons() {
+  const running = S && (S.state === 'running' || S.state === 'finishing');
+  const stress = S && S.stress && S.stress.running;
+  const ready = S && ['ready', 'finished', 'error'].includes(S.state) && S.system.rules && !stress;
+  const src = mode === 'offline' ? !!$('file').value : !!(sources && sources.interfaces.length && $('iface').value !== '');
+  $('start').disabled = !ready || !src;
+  $('stop').disabled = !running;
+}
+$('start').onclick = async () => {
+  const body = mode === 'offline' ? { mode, file: $('file').value, speed: $('speed').value }
+    : (x => ({ mode, backend: x.backend, id: x.id, label: x.name }))(sources.interfaces[+$('iface').value]);
+  const r = await post('/api/start', body); note(r.error);
+};
+$('stop').onclick = () => post('/api/stop');
+
+// ---------------- charts
+function lines(el, pts, keys, H, xLabel, yFmt = short) {
+  const svg = el.querySelector('svg'), tip = el.querySelector('.tip');
+  const W = svg.clientWidth || 600, L = 46, R = 10, T = 10, B = 24;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  if (!pts || pts.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="${css('--text-2')}">No data yet</text>`; return; }
+  const xs = pts[pts.length - 1].x || 1, max = Math.max(1, ...pts.flatMap(p => keys.map(k => p[k.k])));
+  const e = 10 ** Math.floor(Math.log10(max)), nice = [1, 2, 2.5, 5, 10].map(m => m * e).find(v => v >= max);
+  const x = v => L + (W - L - R) * v / xs, y = v => T + (H - T - B) * (1 - v / nice);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = nice * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="${css('--text-3')}">${yFmt(v)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = xs * i / 4; g += `<text x="${x(v)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}" font-size="11" fill="${css('--text-3')}">${fmt(v, 0)} s</text>`; }
+  for (const k of keys) g += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.x).toFixed(1)},${y(p[k.k]).toFixed(1)}`).join('')}" fill="none" stroke="${css(k.c)}" stroke-width="2" stroke-linejoin="round"/>`;
+  g += `<line class="xh" y1="${T}" y2="${H - B}" stroke="${css('--text-3')}" visibility="hidden"/><rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML = g;
+  svg.onmousemove = ev => {
+    const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * W / r.width;
+    let b = pts[0]; for (const p of pts) if (Math.abs(x(p.x) - mx) < Math.abs(x(b.x) - mx)) b = p;
+    const xh = svg.querySelector('.xh'); xh.setAttribute('x1', x(b.x)); xh.setAttribute('x2', x(b.x)); xh.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${fmt(b.x, 0)} s ${xLabel}</b><br>` + keys.map(k => `<span style="color:${css(k.c)}">●</span> ${k.n}: ${yFmt(b[k.k])}`).join('<br>');
+    tip.style.display = 'block'; tip.style.left = Math.min(r.width - tip.offsetWidth, x(b.x) * r.width / W + 12) + 'px'; tip.style.top = '0px';
+  };
+  svg.onmouseleave = () => { tip.style.display = 'none'; svg.querySelector('.xh').setAttribute('visibility', 'hidden'); };
+}
+
+// ---------------- live monitor
+const STATE = { starting: 'Starting', ready: 'Idle', running: 'Monitoring', finishing: 'Finishing', finished: 'Idle', error: 'Error' };
+const mbitS = mbps => mbps == null ? '–' : fmt(mbps * 8, mbps * 8 < 10 ? 2 : 1) + ' Mbit/s';
+function render(s) {
+  const first = !S; S = s;
+  const c = s.counters, L = s.live || {};
+  const stress = s.stress && s.stress.running;
+  $('sDot').className = 'dot ' + (stress ? 'running' : s.state);
+  $('sState').textContent = stress ? 'Comparison running' : STATE[s.state] || s.state;
+  $('sInfo').textContent = stress ? `run ${s.stress.done + 1} of ${s.stress.total}` : s.state === 'running' ? `${s.mode === 'online' ? 'Live' : 'Recording'}: ${s.source ? s.source.label.replace(/ \(Windows pktmon.*\)/, '') : ''}` : s.system.summary ? `${fmt(s.system.summary.rules)} rules · ${s.system.workers} workers` : 'Loading rules…';
+  if (first && s.state === 'running' && s.mode) setMode(s.mode);
+  const p = s.progress, live = s.state === 'running' || s.state === 'finishing';
+  $('prog').style.width = p && live ? (100 * p.done / Math.max(1, p.total)).toFixed(1) + '%' : live ? '100%' : '0%';
+  $('stepLine').textContent = stress ? 'A comparison (evaluation) is running. Monitoring is available again when it finishes.' : live ? s.step : s.state === 'ready' || s.state === 'finished' ? 'Ready. Choose a network interface and start monitoring.' : s.step;
+  if (s.error) note(s.error);
+  $('ovSub').textContent = s.runLog ? `Session ${s.runLog}` : '';
+  const last = s.history.length ? s.history[s.history.length - 1] : null;
+  $('kConn').textContent = short(c.flowsDone + (s.flowsActive || 0));
+  $('kConn2').textContent = `${fmt(s.flowsActive || 0)} open now · ${short(c.http)} HTTP · ${short(c.dns)} DNS · ${short(c.tls)} TLS`;
+  $('kAlerts').textContent = short(L.alerts || 0);
+  const sev = L.bySev || {};
+  const lastMin = Math.round(s.history.slice(-60).reduce((a, pt) => a + (pt.alertsPs || 0), 0));
+  $('kAlerts2').textContent = `${short(lastMin)} in the last minute`;
+  $('kHigh').textContent = short(sev[1] || 0);
+  $('kHigh2').textContent = `${short(sev[2] || 0)} medium · ${short(sev[3] || 0)} low`;
+  $('kRules').textContent = short(s.distinctRules || 0);
+  $('kRules2').textContent = `rules triggered · ${short(L.sources || 0)} source addresses`;
+  // feed
+  const feed = L.feed || [];
+  $('feed').innerHTML = feed.length ? feed.map(a => `<div class="fi s${a.severity}" title="${esc(a.msg)}"><div class="tm">${esc(a.wall.slice(11, 23))}</div>
+      <div style="min-width:0"><div class="m">${esc(a.msg)}</div><div class="d">${esc(a.src)}:${a.sport} → ${esc(a.dst)}:${a.dport} · ${esc(a.app)}</div></div>
+      <div class="r">${sevTag(a.severity)}</div></div>`).join('')
+    : `<div class="empty">${live ? 'Watching… no alerts yet' : 'Start monitoring to see alerts'}</div>`;
+  // severity
+  const tot = Math.max(1, (sev[1] || 0) + (sev[2] || 0) + (sev[3] || 0) + (sev[4] || 0));
+  const SC = { 1: 'var(--high)', 2: 'var(--med)', 3: 'var(--low)', 4: 'var(--info)' };
+  $('sevBar').innerHTML = [1, 2, 3, 4].map(k => `<div style="width:${(100 * (sev[k] || 0) / tot).toFixed(1)}%;background:${SC[k]}"></div>`).join('');
+  $('sevList').innerHTML = [1, 2, 3].map(k => `<div class="kv"><span><span class="dot" style="background:${SC[k]}"></span> ${SEV[k]}</span><b>${short(sev[k] || 0)}</b></div>`).join('');
+  $('topSig').innerHTML = s.topRules.length ? s.topRules.slice(0, 6).map(r => `<div class="toprow" title="${esc(r.msg)}"><div class="tl"><span>${esc(r.msg.replace(/^(ET|GPL) /, ''))}</span><b>${short(r.count)}</b></div><div class="t"><div class="f" style="width:${(100 * r.count / s.topRules[0].count).toFixed(0)}%;background:${SC[r.severity] || 'var(--ours)'}"></div></div></div>`).join('') : '<div class="empty" style="padding:10px 0">–</div>';
+  $('topSrc').innerHTML = (L.topSrc || []).length ? L.topSrc.map(x => `<div class="kv"><span class="mono">${esc(x.ip)}</span><b>${short(x.n)}</b></div>`).join('') : '<div class="empty" style="padding:10px 0">–</div>';
+  const h0 = s.history.length ? s.history[0].t : 0;
+  lines($('trChart'), s.history.length > 1 ? s.history.map(pt => ({ x: (pt.t - h0) / 1000, v: pt.alertsPs || 0 })) : null, [{ k: 'v', c: '--high', n: 'Alerts' }], 170, '', v => fmt(v, v < 10 ? 1 : 0) + '/s');
+  buttons();
+  renderStressLive(s);
+  if (s.state !== lastState) lastState = s.state;
+}
+let lastState = null;
+
+// ---------------- monitoring runs (session list for the Alerts page)
+async function loadRuns() {
+  runs = (await get('/api/runs')).filter(r => r.setup === 'live');
+  const sel = $('aRun'), v = sel.value;
+  sel.innerHTML = runs.map(r => `<option value="${r.id}">${when(r.startedAt)} · ${esc(r.mode === 'online' ? 'Live network' : (r.source ? r.source.label : ''))}</option>`).join('') || '<option value="">No sessions yet</option>';
+  if (v && runs.some(r => r.id === v)) sel.value = v;
+}
+// ---------------- alerts
+let aOff = 0, aSev = new Set(), aTimer = null;
+const LIMIT = 50;
+async function loadAlerts() {
+  const id = $('aRun').value;
+  if (!id) { $('aBody').innerHTML = '<tr><td colspan="6" class="empty">No sessions yet</td></tr>'; $('aCount').textContent = ''; return; }
+  const r = await get(`/api/runs/${id}/alerts?system=ours&q=${encodeURIComponent($('aQ').value)}&sev=${[...aSev].join(',')}&offset=${aOff}&limit=${LIMIT}`);
+  $('aCount').textContent = `${fmt(r.total)} alerts`;
+  $('aBody').innerHTML = r.items.length ? r.items.map((a, i) => `<tr class="click" data-i="${i}"><td class="mono">${esc((a.wall || a.detected || '').slice(11, 23))}</td><td>${sevTag(a.severity)}</td><td class="sig" title="${esc(a.msg)}">${esc(a.msg)}</td><td class="mono">${esc(a.src)}:${a.sport}</td><td class="mono">${esc(a.dst)}:${a.dport}</td><td>${esc(a.app)}</td></tr>`).join('')
+    : '<tr><td colspan="6" class="empty">No alerts match</td></tr>';
+  $('aBody').querySelectorAll('tr.click').forEach(tr => tr.onclick = () => openAlert(r.items[+tr.dataset.i]));
+  $('aPage').textContent = r.total ? `${fmt(aOff + 1)}–${fmt(Math.min(aOff + LIMIT, r.total))} of ${fmt(r.total)}` : '';
+  $('aPrev').disabled = aOff === 0; $('aNext').disabled = aOff + LIMIT >= r.total;
+  clearTimeout(aTimer);
+  if (page === 'alerts' && S && S.runLog === id && (S.state === 'running' || S.state === 'finishing')) aTimer = setTimeout(loadAlerts, 3000);
+}
+$('aRun').onchange = () => { aOff = 0; loadAlerts(); };
+let qT; $('aQ').oninput = () => { clearTimeout(qT); qT = setTimeout(() => { aOff = 0; loadAlerts(); }, 250); };
+document.querySelectorAll('.chip[data-sev]').forEach(b => b.onclick = () => { const v = +b.dataset.sev; aSev.has(v) ? aSev.delete(v) : aSev.add(v); b.setAttribute('aria-pressed', aSev.has(v)); aOff = 0; loadAlerts(); });
+$('aPrev').onclick = () => { aOff = Math.max(0, aOff - LIMIT); loadAlerts(); };
+$('aNext').onclick = () => { aOff += LIMIT; loadAlerts(); };
+
+function openAlert(a) {
+  const d = $('drawer');
+  d.innerHTML = `<button class="btn x" id="dClose">Close</button><div>${sevTag(a.severity)}</div>
+    <h2 style="margin-top:10px">${esc(a.msg)}</h2><div class="muted">${esc(a.category || a.classtype || '')}</div>
+    <dl><dt>Signature</dt><dd>${a.gid}:${a.sid}:${a.rev} · ${esc(a.ruleset === 'et' ? 'Emerging Threats Open' : 'Snort community')}</dd>
+    <dt>Connection seen</dt><dd>${esc(a.time)}</dd><dt>Detected</dt><dd>${esc(a.detected)}</dd>
+    <dt>Source</dt><dd class="mono">${esc(a.src)}:${a.sport}</dd><dt>Destination</dt><dd class="mono">${esc(a.dst)}:${a.dport}</dd>
+    <dt>Protocol</dt><dd>${esc(a.proto)} · ${esc(a.app)}</dd></dl>
+    <div class="tiny" style="margin-bottom:6px">Log record</div><pre>${esc(JSON.stringify(a, null, 2))}</pre>`;
+  d.hidden = false; $('dClose').onclick = () => d.hidden = true; $('dClose').focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('drawer').hidden = true; });
+
+// ---------------- stress test
+const SPEEDS = [1, 2, 5, 10, 25, 50, 100, 200, 'max'];
+let stAuto = true, stShown = null, stLastDone = -1;
+$('stSpeeds').innerHTML = SPEEDS.map(v => `<label class="chip" style="cursor:pointer"><input type="checkbox" value="${v}" ${[10, 25, 50, 100, 'max'].includes(v) ? 'checked' : ''} style="margin:0 4px 0 0">${v === 'max' ? 'max' : v + '×'}</label>`).join(' ');
+function stMode(a) { stAuto = a; $('stAuto').setAttribute('aria-pressed', a); $('stFixed').setAttribute('aria-pressed', !a); $('stSpeeds').hidden = a; }
+$('stAuto').onclick = () => stMode(true); $('stFixed').onclick = () => stMode(false);
+$('stRun').onclick = async () => {
+  const speeds = stAuto ? 'auto' : [...$('stSpeeds').querySelectorAll('input:checked')].map(i => (i.value === 'max' ? 'max' : +i.value));
+  const r = await post('/api/stress/start', { file: $('stFile').value, speeds, reps: +$('stReps').value, train: $('stTrain').value, baseline: $('stBase').value, oldRegion: $('stOldReg').value });
+  $('stNote').innerHTML = r.error ? `<div class="msg err">${esc(r.error)}</div>` : '';
+};
+$('stStop').onclick = () => post('/api/stress/stop');
+$('stAdvT').onclick = ev => { ev.preventDefault(); const a = $('stAdv'); a.hidden = !a.hidden; $('stAdvT').textContent = a.hidden ? 'Advanced settings' : 'Hide advanced settings'; };
+// one button: the main comparison (improved IDS vs the original IDS on largeFiles)
+$('stQuick').onclick = async () => {
+  const f = (sources && sources.files.find(x => /largeFiles/i.test(x.name))) || null;
+  if (!f) { $('stNote').innerHTML = '<div class="msg err">largeFiles.pcap is not in data/pcaps</div>'; return; }
+  const r = await post('/api/stress/start', { file: f.file, speeds: 'auto', reps: 3, train: 'half', baseline: 'original', oldRegion: 'best' });
+  $('stNote').innerHTML = r.error ? `<div class="msg err">${esc(r.error)}</div>` : '';
+};
+$('stSaved').onchange = () => showStress($('stSaved').value);
+async function loadStressList(selectId) {
+  const list = await get('/api/stress');
+  $('stSaved').innerHTML = list.map(t => `<option value="${t.id}">${when(t.startedAt)} · ${esc(t.file)}${t.baseline === 'original' ? ' · vs original IDS' : ''}${t.region && t.region.oldBest && t.region.old !== t.region.oldBest ? ` · Hyperflex ${t.region.old} states` : ''}${t.status !== 'finished' ? ' · ' + t.status : ''}</option>`).join('') || '<option value="">No saved tests</option>';
+  const id = selectId || (list[0] && list[0].id);
+  if (id) { $('stSaved').value = id; showStress(id); }
+}
+async function showStress(id) { if (!id) return; stShown = id; renderStress(await get(`/api/stress/${id}`)); }
+const mbit = mbps => mbps == null ? '–' : mbps * 8 >= 1000 ? fmt(mbps * 8 / 1000, 2) + ' Gbit/s' : fmt(mbps * 8, mbps * 8 < 10 ? 1 : 0) + ' Mbit/s';
+const spd = v => v === 'max' ? 'max' : fmt(v, v < 10 ? 2 : 0).replace(/\.00$/, '') + '×';
+function renderStress(t) {
+  if (!t || !t.summary) return;
+  const sm = t.summary, h = sm.head, rows = sm.rows, orig = t.baseline === 'original';
+  const OURS = orig ? 'Improved IDS' : 'Our system', OLD = orig ? 'Original IDS' : 'Old system';
+  const reg = t.region || {}, small = reg.oldBest && reg.old !== reg.oldBest;
+  const cell = x => !x ? '<td class="n">–</td><td class="n">–</td>' : `<td class="n">${x.keepsUp == null ? '<span class="muted">–</span>' : x.keepsUp ? '<span class="good">✓ keeps up</span>' : `<span style="color:var(--high)">✗ ${secs(x.lagS)} behind</span>`}</td><td class="n">${fmt(x.alertP95)} ms</td>`;
+  $('stBody').innerHTML = `${small ? `<div class="msg" style="margin-bottom:16px">Equal settings: Hyperflex runs with ${reg.old}-state hyper regions, the same size as our engine. This is our engine's best size, not Hyperflex's (its best is ${reg.oldBest} states). Choose “Hyperflex at its best size” for the comparison against Hyperflex at its best.</div>` : ''}${orig ? `<div class="msg" style="margin-bottom:16px">Improved IDS = the new short-pattern filter + the chunk-parallel engine, both from this work. Original IDS = the same IDS before this work (Hyperflex engine, short patterns inside the automata). Most of the gain comes from the short-pattern filter; the engine alone is compared with “Vs. Hyperflex engine”.</div>` : ''}
+    <div class="grid g4" style="margin-bottom:16px">
+      <div class="panel kpi" title="Highest replay rate a system handled without falling behind (median of repetitions)"><div class="k">Most traffic without falling behind</div><div class="duo"><div><div class="v">${mbit(h.ours.maxSustainedMBps)}</div><div class="l">${OURS} · ${h.ours.maxSustainedSpeed ? spd(h.ours.maxSustainedSpeed) : '–'}</div></div><div class="old"><div class="v">${mbit(h.old.maxSustainedMBps)}</div><div class="l">${OLD} · ${h.old.maxSustainedSpeed ? spd(h.old.maxSustainedSpeed) : '–'}</div></div></div></div>
+      <div class="panel kpi" title="Traffic processed per second when replaying as fast as possible"><div class="k">Capacity (as fast as possible)</div><div class="duo"><div><div class="v">${mbit(h.ours.capacityMBps)}</div><div class="l">${OURS}</div></div><div class="old"><div class="v">${mbit(h.old.capacityMBps)}</div><div class="l">${OLD}</div></div></div><div class="s">${sm.capacitySpeedup ? `${orig ? 'the improved IDS' : 'our system'} handles <b class="${sm.capacitySpeedup > 1.02 ? 'good' : ''}">${fmt(sm.capacitySpeedup, 2)}×</b> the traffic` : ''}</div></div>
+      <div class="panel kpi"><div class="k">Same alerts in every run?</div><div class="v">${sm.allIdentical ? '<span class="good">✓ Identical</span>' : '<span style="color:var(--high)">Differences</span>'}</div><div class="s">${fmt(rows[0] && rows[0].ours ? rows[0].ours.unique : null)} unique alerts · ${fmt((t.results || []).length)} runs</div></div>
+      <div class="panel kpi"><div class="k">${orig ? 'Pattern-matching time' : 'Engine time'} (median run)</div><div class="duo"><div><div class="v">${secs(h.ours.engineS)}</div><div class="l">${OURS}</div></div><div class="old"><div class="v">${secs(h.old.engineS)}</div><div class="l">${OLD}</div></div></div><div class="s">${sm.engineSpeedup ? `${orig ? 'pattern matching' : 'our engine'} <b class="${sm.engineSpeedup > 1.02 ? 'good' : ''}">${fmt(sm.engineSpeedup, 2)}× faster</b>` : ''}</div></div>
+    </div>
+    <div class="grid g21" style="margin-bottom:16px">
+      <div class="panel"><h3>Alert delay as traffic rises (95% of alerts within) <span class="grow"></span><span class="legend"><span><i style="background:var(--ours)"></i>${OURS}</span><span><i style="background:var(--old)"></i>${OLD}</span><span><span style="color:var(--high);font-weight:800">✕</span> fell behind</span></span></h3>
+        <div class="chart" id="stChart"><svg height="250"></svg><div class="tip"></div></div>
+        <div class="tiny" style="margin-top:6px">When a system can no longer keep up, its delay shoots up. The line that stays low longer belongs to the system that handles more traffic.</div></div>
+      <div class="panel"><h3>Test</h3>
+        <div class="kv"><span>Recording</span><b style="font-family:var(--sans);text-align:right">${esc(t.file)}</b></div>
+        <div class="kv"><span>Traffic</span><b style="font-family:var(--sans);text-align:right">${mb(t.MB)} · ${secs(t.captureSec)}</b></div>
+        <div class="kv"><span>Real-time rate</span><b style="font-family:var(--sans);text-align:right">${mbit(t.MB / t.captureSec)}</b></div>
+        <div class="kv"><span>Training</span><b style="font-family:var(--sans);text-align:right">${!t.training ? 'start-up traffic' : t.training.mode === 'half' ? `1st half (${fmt(t.training.trainFlows)} conn.), tested on the other ${fmt(t.training.testFlows)}` : `start-up (${esc(t.training.file || '–')})`}</b></div>
+        <div class="kv"><span>Short patterns (≤${t.shortMax ?? 0} B)</span><b style="font-family:var(--sans);text-align:right">${!t.shortMax ? 'in the automata' : orig ? 'improved: separate filter · original: in the automata' : 'separate filter, both systems'}</b></div>
+        <div class="kv"><span>Repetitions</span><b style="font-family:var(--sans);text-align:right">${t.reps}</b></div>
+        <div class="kv"><span>IDS workers (cores)</span><b style="font-family:var(--sans);text-align:right">${t.workers || 1}</b></div>
+        <div class="kv"><span>Compared against</span><b style="font-family:var(--sans);text-align:right">${orig ? 'the original IDS (before this work)' : 'the Hyperflex engine (only the engine differs)'}</b></div>
+        <div class="kv"><span>Hyperflex region size</span><b style="font-family:var(--sans);text-align:right">${reg.old ? `${reg.old} states${small ? ` (same as ours; its best is ${reg.oldBest})` : ' (its best)'}` : '–'}</b></div>
+        <div class="kv"><span>Engines</span><b style="font-family:var(--sans);text-align:right">${esc(t.engine.ours)} / ${esc(t.engine.old)}</b></div>
+        <div class="kv"><span>Processor</span><b style="font-family:var(--sans);text-align:right">${esc(t.cpu)} · ${esc(t.kernel.toUpperCase())}${t.avx512vbmi ? '' : ' (no AVX-512)'}</b></div>
+        <div class="kv"><span>Started</span><b style="font-family:var(--sans);text-align:right">${when(t.startedAt)}</b></div>
+        <div class="kv"><span>Status</span><b style="font-family:var(--sans);text-align:right">${esc(t.status || 'running')}</b></div>
+      </div>
+    </div>
+    <div class="panel"><h3>Every speed</h3><table><thead><tr><th>Replay speed</th><th class="n">Traffic rate</th><th class="n" style="color:var(--ours)">${orig ? 'Improved' : 'Ours'}</th><th class="n" style="color:var(--ours)">95% delay</th><th class="n" style="color:var(--old)">${orig ? 'Original' : 'Old'}</th><th class="n" style="color:var(--old)">95% delay</th><th class="n">Same alerts</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${spd(r.speed)}</td><td class="n">${r.speed === 'max' ? `<span class="muted">as fast as possible</span>` : mbit(r.offeredMBps)}</td>${cell(r.ours)}${cell(r.old)}<td class="n">${r.identical == null ? '–' : r.identical ? '<span class="good">✓</span>' : '<span style="color:var(--high)">✗</span>'}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  // chart: x = traffic rate (MB/s), y = 95% alert delay
+  const pts = rows.filter(r => r.speed !== 'max' && r.offeredMBps);
+  const el = $('stChart'), svg = el.querySelector('svg'), tip = el.querySelector('.tip');
+  const W = svg.clientWidth || 600, H = 250, L = 54, R = 14, T = 12, B = 30;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (!pts.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" fill="${css('--text-2')}">Measured speeds appear here</text>`; return; }
+  const xs = Math.max(...pts.map(r => r.offeredMBps)) * 1.05, ys = Math.max(10, ...pts.flatMap(r => ['ours', 'old'].map(k => (r[k] ? r[k].alertP95 : 0)))) * 1.1;
+  const x = v => L + (W - L - R) * v / xs, y = v => T + (H - T - B) * (1 - v / ys);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = ys * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="${css('--text-3')}">${v >= 1000 ? fmt(v / 1000, 1) + ' s' : fmt(v) + ' ms'}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = xs * i / 4; g += `<text x="${x(v)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}" font-size="11" fill="${css('--text-3')}">${mbit(v)}</text>`; }
+  for (const [k, c] of [['old', '--old'], ['ours', '--ours']]) {
+    const ps = pts.filter(r => r[k]);
+    if (!ps.length) continue;
+    g += `<path d="${ps.map((r, i) => `${i ? 'L' : 'M'}${x(r.offeredMBps).toFixed(1)},${y(r[k].alertP95).toFixed(1)}`).join('')}" fill="none" stroke="${css(c)}" stroke-width="2.2"/>`;
+    for (const r of ps) g += r[k].keepsUp === false
+      ? `<text x="${x(r.offeredMBps)}" y="${y(r[k].alertP95) + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${css('--high')}">✕</text>`
+      : `<circle cx="${x(r.offeredMBps)}" cy="${y(r[k].alertP95)}" r="4.5" fill="${css(c)}" stroke="${css('--panel')}" stroke-width="2"/>`;
+  }
+  g += `<rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML = g;
+  svg.onmousemove = ev => {
+    const r0 = svg.getBoundingClientRect(), mx = (ev.clientX - r0.left) * W / r0.width;
+    let b = pts[0]; for (const r of pts) if (Math.abs(x(r.offeredMBps) - mx) < Math.abs(x(b.offeredMBps) - mx)) b = r;
+    const line = (k, n) => b[k] ? `${n}: ${fmt(b[k].alertP95)} ms · ${b[k].keepsUp ? 'keeps up' : 'falls behind'}` : '';
+    tip.innerHTML = `<b>${spd(b.speed)} · ${mbit(b.offeredMBps)}</b><br>${line('ours', orig ? 'Improved' : 'Ours')}<br>${line('old', orig ? 'Original' : 'Old')}`;
+    tip.style.display = 'block'; tip.style.left = Math.min(r0.width - tip.offsetWidth, x(b.offeredMBps) * r0.width / W + 12) + 'px'; tip.style.top = '0px';
+  };
+  svg.onmouseleave = () => { tip.style.display = 'none'; };
+}
+function renderStressLive(s) {
+  const st = s.stress;
+  const running = !!(st && st.running);
+  $('stRun').disabled = $('stQuick').disabled = running || !(S && ['ready', 'finished', 'error'].includes(S.state));
+  $('stStop').disabled = !running;
+  if (!st) return;
+  $('stProg').style.width = st.total ? (100 * st.done / st.total).toFixed(1) + '%' : '0%';
+  if (running && st.step) {
+    const sp = st.step.speed === 'max' ? 'as fast as possible' : `${spd(st.step.speed)} real time (${mbit(st.meta.MB / st.meta.captureSec * st.step.speed)})`;
+    $('stLine').textContent = `Run ${Math.min(st.done + 1, st.total)} of ${st.total}: repetition ${st.step.rep} · ${sp} · ${st.meta.baseline === 'original' ? (st.step.sys === 'ours' ? 'improved IDS' : 'original IDS') : st.step.sys === 'ours' ? 'our system' : 'old system'}`;
+  } else if (running) $('stLine').textContent = 'Preparing: ' + (s.step || '…');
+  else if (st.error) $('stLine').textContent = 'Failed: ' + st.error;
+  if (page === 'compare' && st.done !== stLastDone) {   // new result: refresh the view
+    stLastDone = st.done;
+    if (running) { stShown = st.id; renderStress({ ...st.meta, summary: st.summary, results: new Array(st.done) }); }
+    else loadStressList(st.id);
+  }
+}
+
+// ---------------- start
+const es = new EventSource('/events');
+es.onmessage = ev => render(JSON.parse(ev.data));
+es.onerror = () => { $('sDot').className = 'dot error'; $('sState').textContent = 'Disconnected'; };
+loadSources();
+route();
+</script>
+</body>
+</html>
